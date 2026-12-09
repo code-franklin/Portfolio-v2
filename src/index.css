@@ -1,0 +1,24 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+  background: #0a0a0a;
+}
+
+body {
+  min-width: 320px;
+  overflow-x: hidden;
+}
+
+.portfolio-page {
+  width: 100%;
+  min-height: 100vh;
+}
