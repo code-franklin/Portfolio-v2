@@ -503,6 +503,9 @@ export default function MinimalHero() {
 }
 
 .minimal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
   justify-self: start;
   padding: 8px 0;
   color: var(--minimal-fg);
@@ -513,13 +516,12 @@ export default function MinimalHero() {
 }
 
 .minimal-brand-mark {
-  display: inline-block;
-  width: 7px;
-  height: 7px;
-  margin-right: 11px;
-  border-radius: 50%;
-  background: rgb(var(--cursor-accent));
-  box-shadow: 0 0 16px rgba(var(--cursor-accent), 0.8);
+  display: block;
+  width: 21px;
+  height: 21px;
+  flex: 0 0 21px;
+  object-fit: contain;
+  filter: drop-shadow(0 0 7px rgba(var(--cursor-accent), 0.38));
 }
 
 .minimal-nav {
@@ -780,7 +782,14 @@ export default function MinimalHero() {
   }
 
   .minimal-brand {
+    gap: 8px;
     font-size: 11px;
+  }
+
+  .minimal-brand-mark {
+    width: 18px;
+    height: 18px;
+    flex-basis: 18px;
   }
 
   .minimal-nav {
@@ -902,7 +911,12 @@ export default function MinimalHero() {
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           aria-label="Back to top"
         >
-          <span className="minimal-brand-mark" aria-hidden="true" />
+          <img
+            className="minimal-brand-mark"
+            src={`${import.meta.env.BASE_URL}icon.png`}
+            alt=""
+            aria-hidden="true"
+          />
           FRANKLIN
         </button>
 
