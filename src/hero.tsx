@@ -146,6 +146,51 @@ type Particle = {
 };
 
 export default function MinimalHero() {
+
+    const downloadResume = () => {
+    const link = document.createElement("a");
+
+    link.href = `${import.meta.env.BASE_URL}FranklinMayad_Resume.pdf`;
+    link.download = "Franklin-Mayad-Resume.pdf";
+
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
+  const openGmail = () => {
+  const email = "frankelinmayad@gmail.com";
+
+  const subject = encodeURIComponent(
+    "Career Opportunity – UI/UX Designer / Front-End Developer"
+  );
+
+    const body = encodeURIComponent(`Hi Franklin,
+
+  I came across your portfolio and would like to discuss a potential opportunity with you.
+
+  Company:
+  Position:
+  Employment Type:
+  Work Setup:
+  Location:
+  Preferred Time for a Call:
+
+  Please let me know if you are interested and available for a short conversation.
+
+  Best regards,
+  [Name]
+  [Position / Company]`);
+
+    window.open(
+      `https://mail.google.com/mail/?view=cm&fs=1&to=${email}&su=${subject}&body=${body}`,
+      "_blank",
+      "noopener,noreferrer"
+    );
+  };
+
+
+
   const rootRef = useRef<HTMLElement | null>(null);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const titleRef = useRef<HTMLHeadingElement | null>(null);
@@ -886,29 +931,29 @@ export default function MinimalHero() {
         </nav>
 
         <div className="minimal-header-cta">
-          <OriginButton
-            className="minimal-origin-button"
-            type="button"
-            onClick={() => scrollToSection("contact")}
+        <OriginButton
+          className="minimal-origin-button"
+          type="button"
+          onClick={downloadResume}
+        >
+          <svg
+            aria-hidden="true"
+            fill="none"
+            height="15"
+            viewBox="0 0 24 24"
+            width="15"
           >
-            <svg
-              aria-hidden="true"
-              fill="none"
-              height="15"
-              viewBox="0 0 24 24"
-              width="15"
-              xmlns="http://www.w3.org/2000/svg"
-            >
-              <path
-                d="M12 3v11m0 0 4-4m-4 4-4-4M5 18v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1"
-                stroke="currentColor"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                strokeWidth="1.8"
-              />
-            </svg>
-            Resume
-          </OriginButton>
+            <path
+              d="M12 3v11m0 0 4-4m-4 4-4-4M5 18v1a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-1"
+              stroke="currentColor"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth="1.8"
+            />
+          </svg>
+
+          Resume
+        </OriginButton>
         </div>
       </header>
 
@@ -948,8 +993,8 @@ export default function MinimalHero() {
           <div className="minimal-actions">
             <ShinyButton
               className="minimal-hire-action"
-              label="Hire me"
-              onClick={() => scrollToSection("contact")}
+              label="Send Email"
+              onClick={openGmail}
               fillColor="##151006"
               labelColor="#f5ffff"
               accentColor="#f50b0b"
